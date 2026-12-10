@@ -8,7 +8,7 @@ namespace selenium
     {
         private readonly IWebDriver _driver;
         private readonly WebDriverWait _wait;
-        private const string Url = "file:///C:/Users/Silas/OneDrive/Skrivebord/Projects/Frontend%20(JavaScript)/Project-sem-3-frontend-main/Project-sem-3-frontend-main/index.html";
+        private const string Url = "https://zpoton.danieldn.dk/";
 
         public ZPotOnUITest()
         {
@@ -41,12 +41,12 @@ namespace selenium
             _driver.Navigate().GoToUrl(Url);
 
             // Act
-            IWebElement link = _wait.Until(d => d.FindElement(By.Id("nav-statistic")));
+            IWebElement link = _wait.Until(d => d.FindElement(By.LinkText("Statistik")));
             link.Click();
-            _wait.Until(d => d.Url.Contains("statistic.html"));
+            _wait.Until(d => d.Url.Contains("stats.html"));
 
             // Assert
-            Assert.Contains("statistic.html", _driver.Url);
+            Assert.Equal("https://zpoton.danieldn.dk/stats.html", _driver.Url);
         }
 
         [Fact]
@@ -56,20 +56,20 @@ namespace selenium
             _driver.Navigate().GoToUrl(Url);
 
             // Act
-            IWebElement link = _wait.Until(d => d.FindElement(By.Id("nav-statistic")));
+            IWebElement link = _wait.Until(d => d.FindElement(By.LinkText("Statistik")));
             link.Click();
-            _wait.Until(d => d.Url.Contains("statistic.html"));
+            _wait.Until(d => d.Url.Contains("stats.html"));
 
-            IWebElement container = _wait.Until(d => d.FindElement(By.Id("table-statistic-container")));
+            IWebElement container = _wait.Until(d => d.FindElement(By.Id("stats-table")));
             var rows = _wait.Until(d =>
             {
                 var r = container.FindElements(By.CssSelector("tbody tr"));
-                return r.Count > 0 ? r : null;
+                return r.Count > 1 ? r : null; // venter til bilerne er hentet
             });
 
             // Assert
-            Assert.Contains("statistic.html", _driver.Url);
-            Assert.Equal(5, rows.Count);
+            Assert.Equal("https://zpoton.danieldn.dk/stats.html", _driver.Url);
+            Assert.Equal(7, rows.Count);
         }
 
         public void Dispose()
